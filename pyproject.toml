@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scroma-agent"
+version = "0.1.0"
+description = "scROMA pathway-activity analysis as an Agent Skill and an MCP server"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Altynbek Zhubanchaliyev", email = "altynbek.zhubanchaliyev@curie.fr" }]
+dependencies = [
+    "scroma>=0.3.4",
+    "anndata>=0.12",
+    "numpy",
+    "pandas",
+    "scipy>=1.11",
+    "scikit-learn",
+    "pyarrow",
+    "threadpoolctl",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2", "pydantic>=2"]
+test = ["pytest", "anyio", "mcp>=2", "pydantic>=2"]
+
+[project.scripts]
+scroma-agent = "scroma_agent.cli:main"
+scroma-mcp = "scroma_agent.mcp_server:main"
+
+[project.urls]
+Repository = "https://github.com/altyn-bulmers/scroma-agent"
+scROMA = "https://github.com/sysbio-curie/scroma"
+
+[tool.setuptools]
+packages = ["scroma_agent"]
+
+[tool.setuptools.package-data]
+scroma_agent = ["guidance.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["scroma_agent/tests"]
